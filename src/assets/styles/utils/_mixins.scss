@@ -1,0 +1,60 @@
+// Breakpoints
+
+$breakpoint-xxs: 320px;
+$breakpoint-xs: 375px;
+$breakpoint-sm: 480px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1440px;
+$breakpoint-xxl: 1815px;
+$breakpoint-x3l: 2100px;
+
+// Media mixins
+
+@mixin xxs {
+  @media (min-width: #{$breakpoint-xxs}) {
+    @content;
+  }
+}
+
+@mixin xs {
+  @media (min-width: #{$breakpoint-xs}) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (min-width: #{$breakpoint-sm}) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: #{$breakpoint-xl}) {
+    @content;
+  }
+}
+
+@mixin xxl {
+  @media (min-width: #{$breakpoint-xxl}) {
+    @content;
+  }
+}
+
+@mixin x3l {
+  @media (min-width: #{$breakpoint-x3l}) {
+    @content;
+  }
+}

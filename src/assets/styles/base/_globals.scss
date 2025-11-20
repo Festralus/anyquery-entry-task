@@ -1,0 +1,28 @@
+@use "@/assets/styles/utils/mixins" as *;
+
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  padding: 0 16px 0 0;
+
+  @include md {
+    padding: 0 20px;
+  }
+  @include lg {
+    padding: 0 40px;
+  }
+  @include xxl {
+    padding: 0 100px;
+  }
+}
+
+body.page {
+  margin: 0;
+  color: #000000;
+  background-color: #ffffff;
+}

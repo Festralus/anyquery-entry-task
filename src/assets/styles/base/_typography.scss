@@ -1,0 +1,19 @@
+html {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  color: #000;
+  text-rendering: optimizelegibility;
+}
+
+@media (width >= 2100px) {
+  html {
+    font-size: clamp(16px, calc(16px + (20 * ((100vw - 2100px) / 1920))), 32px);
+    line-height: 1rem;
+  }
+}
