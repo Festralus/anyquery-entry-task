@@ -50,7 +50,7 @@ defineProps({
     }
 
     @include xl {
-      grid-template-columns: repeat(auto-fill, minmax(333px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     }
   }
 }

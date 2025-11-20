@@ -77,7 +77,7 @@ const categoryOptions = computed(() => {
 });
 
 const filteredProducts = computed(() => {
-  if (!items.value) return [];
+  if (!items.value.length) return [];
 
   return items.value.filter((product) => {
     if (selectedCategory.value && product.category !== selectedCategory.value) {

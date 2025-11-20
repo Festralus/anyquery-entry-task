@@ -119,7 +119,7 @@ function normalizeOption(option) {
     width: 20px;
     height: 20px;
     border-radius: 3px;
-    border: 1px solid #d5d5d5;
+    border: 1px solid var(--color-border);
     background-color: var(--color-white);
     flex-shrink: 0;
     position: relative;
@@ -146,7 +146,7 @@ function normalizeOption(option) {
   }
 
   &__label:hover &__box {
-    border-color: #7397f5;
+    border-color: var(--color-brand);
   }
 
   &__input:checked + &__box {

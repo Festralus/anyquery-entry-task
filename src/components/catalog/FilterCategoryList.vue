@@ -85,7 +85,7 @@ function selectCategory(id) {
     }
 
     &.active {
-      background-color: #e2efff;
+      background-color: var(--color-font-bg);
     }
   }
 

@@ -20,16 +20,22 @@
         <h3 class="filters__title">Бренд</h3>
 
         <button class="filters__clear" type="button" @click="resetFilters">
-          Очистить
+          Сбросить
         </button>
       </div>
 
       <div class="filters__search">
-        <span class="filters__search-icon"></span>
+        <span class="filters__search-icon" aria-hidden="true">
+          <img
+            src="/assets/icons/icon-search-brand.svg"
+            alt=""
+            class="filters__search-icon-img"
+          />
+        </span>
 
         <input
           v-model="brandSearch"
-          type="text"
+          type="search"
           class="filters__search-input"
           placeholder="Поиск"
         />
@@ -52,7 +58,7 @@
         v-model="innerBrands"
         :options="filteredBrandOptions"
       />
-      <div v-else class="filters__search_no-results">
+      <div v-else class="filters__search-no-results">
         <p>Нет результатов</p>
       </div>
     </section>
@@ -73,6 +79,7 @@
             :checked="innerDiscount === null"
             @change="innerDiscount = null"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Не важно</span>
         </label>
 
@@ -84,6 +91,7 @@
             :checked="innerDiscount === true"
             @change="innerDiscount = true"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Да</span>
         </label>
 
@@ -95,6 +103,7 @@
             :checked="innerDiscount === false"
             @change="innerDiscount = false"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Нет</span>
         </label>
       </div>
@@ -111,6 +120,7 @@
             :checked="innerBestseller === null"
             @change="innerBestseller = null"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Не важно</span>
         </label>
 
@@ -122,6 +132,7 @@
             :checked="innerBestseller === true"
             @change="innerBestseller = true"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Да</span>
         </label>
 
@@ -133,6 +144,7 @@
             :checked="innerBestseller === false"
             @change="innerBestseller = false"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Нет</span>
         </label>
       </div>
@@ -149,6 +161,7 @@
             :checked="innerInStock === null"
             @change="innerInStock = null"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Не важно</span>
         </label>
 
@@ -160,6 +173,7 @@
             :checked="innerInStock === true"
             @change="innerInStock = true"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Да</span>
         </label>
 
@@ -171,6 +185,7 @@
             :checked="innerInStock === false"
             @change="innerInStock = false"
           />
+          <span class="filters__radio-mark" aria-hidden="true"></span>
           <span>Нет</span>
         </label>
       </div>
@@ -261,9 +276,9 @@ const filteredBrandOptions = computed(() => {
 
   return props.brandOptions.filter((option) => {
     const label =
-      typeof option === "string" ? option : option.label ?? option.value ?? "";
+      typeof option === "string" ? option : option.label || option.value || "";
 
-    return String(label).toLowerCase().includes(q);
+    return label.toString().toLowerCase().includes(q);
   });
 });
 
@@ -294,7 +309,7 @@ function resetFilters() {
   border-radius: 12px;
 
   @include lg {
-    display: block;
+    display: flex;
   }
 
   &__block {
@@ -315,7 +330,6 @@ function resetFilters() {
   &__title {
     font-size: 16px;
     font-weight: 600;
-    margin-bottom: 14px;
     text-align: center;
     color: var(--color-font-main);
   }
@@ -326,12 +340,12 @@ function resetFilters() {
     background: none;
     font-size: 12px;
     line-height: 1;
-    color: #aaaaaa;
+    color: var(--color-font-second);
     cursor: pointer;
     text-decoration-line: underline;
 
     &:hover {
-      color: #333333;
+      color: var(--color-font-main);
     }
   }
 
@@ -340,7 +354,7 @@ function resetFilters() {
     width: 100%;
     margin-bottom: 8px;
 
-    &_no-results {
+    &-no-results {
       margin-top: 20px;
       text-align: center;
     }
@@ -353,15 +367,27 @@ function resetFilters() {
     border: 1px solid #c4c4d0;
     font-size: 14px;
     font-weight: 400;
-    color: #333333;
+    color: var(--color-font-main);
     background: var(--color-white);
+
     &:focus,
     &:focus-visible {
       outline: none;
-      border: 1px solid #7397f5;
+      border: 1px solid var(--color-brand);
     }
+
     &::placeholder {
       color: #b6b6b6;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+    &::-ms-clear {
+      display: none;
+    }
+    &[type="search"]::-moz-search-clear {
+      display: none;
     }
   }
 
@@ -372,10 +398,13 @@ function resetFilters() {
     transform: translateY(-50%);
     width: 16px;
     height: 16px;
-    background-image: url("/assets/icons/icon-search-brand.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
     pointer-events: none;
+
+    &-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   &__search-reset {
@@ -394,10 +423,6 @@ function resetFilters() {
     cursor: pointer;
   }
 
-  &__search-reset-icon {
-    display: block;
-  }
-
   &__radio-group {
     display: flex;
     flex-direction: column;
@@ -410,35 +435,35 @@ function resetFilters() {
     gap: 8px;
     font-size: 14px;
     cursor: pointer;
+    position: relative;
 
     &-input {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
 
+    &-mark {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-
       border: 1px solid #000000;
       background-color: transparent;
       box-shadow: 0 0 0 0 var(--color-white);
-
-      display: inline-block;
       flex-shrink: 0;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease,
+        border-color 0.15s ease;
+    }
 
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    &-input:checked + .filters__radio-mark {
+      background-color: #2563eb;
+      border-color: #000000;
+    }
 
-      cursor: pointer;
-
-      &:checked {
-        background-color: #2563eb;
-        border-color: #000000;
-      }
-      &:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
-      }
+    &-input:focus-visible + .filters__radio-mark {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.4);
     }
   }
 }

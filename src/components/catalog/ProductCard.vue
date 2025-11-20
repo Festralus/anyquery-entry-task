@@ -81,7 +81,7 @@ function getImageSrc(product) {
 
 function handleImageError(event) {
   event.target.onerror = null;
-  event.target.src = "/assets/images/placeholder.webp";
+  event.target.src = "/assets/images/placeholder.png";
 }
 
 function formatPrice(value) {
@@ -166,7 +166,7 @@ function formatPrice(value) {
     bottom: 12px;
     padding: 4px 10px;
     border-radius: 4px;
-    background: #7397f5;
+    background: var(--color-brand);
     color: var(--color-white);
     font-weight: 600;
     font-size: 12px;
@@ -237,16 +237,16 @@ function formatPrice(value) {
 
   &__btn_buy {
     width: 75px;
-    border: 1px solid #7397f5;
+    border: 1px solid var(--color-brand);
     font-weight: 700;
 
     background-color: var(--color-white);
-    color: #7397f5;
+    color: var(--color-brand);
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
       color: var(--color-white);
-      background-color: #7397f5;
+      background-color: var(--color-brand);
       cursor: pointer;
     }
   }
@@ -256,7 +256,7 @@ function formatPrice(value) {
     border: 1px solid #d5d5e0;
     font-weight: 700;
     background: var(--color-white);
-    color: #aaaaaa;
+    color: var(--color-font-second);
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {

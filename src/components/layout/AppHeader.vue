@@ -2,36 +2,48 @@
   <header class="header">
     <div class="header__left">
       <a href="#" class="header__logo">
-        <img
-          src="/assets/images/Logo.webp"
-          alt="AnyQuery logo"
-          class="header__logo_img"
-        />
+        <picture>
+          <source srcset="/assets/images/Logo.webp" type="image/webp" />
+          <img
+            class="header__logo_img"
+            src="/assets/images/Logo.png"
+            alt="AnyQuery logo"
+          />
+        </picture>
       </a>
 
       <button type="button" class="header__catalog_btn">Каталог</button>
     </div>
 
-    <img
+    <button
       v-show="!isMobileSearchActive"
-      src="/assets/icons/icon-search-general.svg"
-      alt=""
-      aria-hidden="true"
-      class="header__search_icon"
-      @click="toggleMobileSearh()"
-    />
+      type="button"
+      class="header__search-icon"
+      aria-label="Открыть поиск"
+      @click="openMobileSearch"
+    >
+      <img
+        src="/assets/icons/icon-search-general.svg"
+        alt=""
+        aria-hidden="true"
+      />
+    </button>
 
-    <img
-      src="/assets/icons/icon-arrow.svg"
-      alt=""
+    <button
+      type="button"
       class="header__search-arrow"
       :class="{ visible: isMobileSearchActive }"
-      @click="toggleMobileSearh(), clearQuery()"
-    />
+      aria-label="Закрыть поиск"
+      @click="closeMobileSearch"
+    >
+      <img src="/assets/icons/icon-arrow.svg" alt="" aria-hidden="true" />
+    </button>
+
     <div
       class="header__background-block"
       :class="{ visible: isMobileSearchActive }"
     ></div>
+
     <form
       @click="focusOnSearch()"
       class="header__search"
@@ -42,7 +54,7 @@
         src="/assets/icons/icon-search-general.svg"
         alt=""
         aria-hidden="true"
-        class="header__search_badge"
+        class="header__search-badge"
       />
 
       <input
@@ -84,6 +96,7 @@
       aria-hidden="true"
       class="header__burger-menu"
     />
+
     <nav class="header__nav">
       <a href="#" class="header__nav_link">Информация о компании</a>
       <a href="#" class="header__nav_link">Контакты</a>
@@ -94,11 +107,11 @@
 
 <script setup>
 import { ref } from "vue";
-
 import IconCrossCircle from "@/components/icons/icon-cross-circle.vue";
 
 const query = ref("");
 const isClearHovered = ref(false);
+
 function clearQuery() {
   query.value = "";
 }
@@ -109,8 +122,14 @@ function focusOnSearch() {
 }
 
 const isMobileSearchActive = ref(false);
-function toggleMobileSearh() {
-  isMobileSearchActive.value = !isMobileSearchActive.value;
+
+function openMobileSearch() {
+  isMobileSearchActive.value = true;
+}
+
+function closeMobileSearch() {
+  isMobileSearchActive.value = false;
+  clearQuery();
 }
 </script>
 
@@ -164,8 +183,7 @@ function toggleMobileSearh() {
 
     &:hover {
       color: var(--color-white);
-      background-color: #7397f5;
-      cursor: pointer;
+      background-color: var(--color-brand);
     }
   }
 
@@ -197,10 +215,14 @@ function toggleMobileSearh() {
 
     width: 20px;
     height: 20px;
-
     left: 16px;
     top: 50%;
     transform: translateY(-50%);
+
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
 
     &.visible {
       display: block;
@@ -254,26 +276,19 @@ function toggleMobileSearh() {
       border: 0;
       border-radius: 0;
       border-bottom: 1px solid;
-      border-color: #d5d5d5;
+      border-color: var(--color-border);
 
       @include sm {
         display: flex;
-        // padding: 0 12px 0 40px;
         position: relative;
-        // margin: 0;
-        border: 1px solid #d7dce3;
         border-radius: 10px;
-
-        &:hover {
-          border-color: var(--color-accent);
-        }
-
-        &:focus-within {
-          border-color: var(--color-accent);
-        }
       }
 
       &:focus-visible {
+        border-color: var(--color-accent);
+      }
+
+      &:focus-within {
         border-color: var(--color-accent);
       }
     }
@@ -289,20 +304,15 @@ function toggleMobileSearh() {
       flex: 1;
       border: none;
       outline: none;
-      font-size: 15px;
-      color: #333;
+      color: var(--color-font-main);
 
       @include sm {
-        padding-top: 0px;
+        padding-top: 0;
         position: relative;
       }
 
-      &:focus-visible {
-        border-color: var(--color-accent);
-      }
-
       &::placeholder {
-        color: #a1a8b0;
+        color: #5a5a5a;
       }
 
       &::-webkit-search-decoration,
@@ -311,6 +321,7 @@ function toggleMobileSearh() {
       &::-webkit-search-results-decoration {
         display: none;
       }
+
       &::-moz-search-clear {
         display: none;
       }
@@ -325,6 +336,8 @@ function toggleMobileSearh() {
 
       border: none;
       cursor: pointer;
+      padding: 0;
+      background: none;
     }
 
     &_clear-icon {
@@ -333,7 +346,7 @@ function toggleMobileSearh() {
       height: 20px;
 
       @include sm {
-        margin-top: 0px;
+        margin-top: 0;
       }
     }
 
@@ -343,7 +356,7 @@ function toggleMobileSearh() {
       font-weight: 400;
       padding: 12px 16px;
 
-      background: #7397f5;
+      background: var(--color-brand);
       color: var(--color-white);
       border: none;
       border-radius: 5px;
@@ -363,20 +376,6 @@ function toggleMobileSearh() {
     }
   }
 
-  &__search_input {
-    flex: 1;
-    width: 100%;
-    border: none;
-    outline: none;
-
-    font-size: 14px;
-    color: #3a3a3a;
-
-    &::placeholder {
-      color: #a1a8b0;
-    }
-  }
-
   &__burger-menu {
     display: block;
     width: 20px;
@@ -386,19 +385,23 @@ function toggleMobileSearh() {
     }
   }
 
-  &__search_icon {
+  &__search-icon {
     position: relative;
     display: block;
     width: 22px;
-
     margin-left: auto;
+
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
 
     @include sm {
       display: none;
     }
   }
 
-  &__search_badge {
+  &__search-badge {
     display: none;
     position: absolute;
     left: 12px;
